@@ -1,14 +1,24 @@
-<!-- Kutab academy card template — 1200×628. Flat, light background, Cairo, 2D vector.
-     Replace the {{TOKENS}} with values from academy_branding / GET /api/info:
-       {{PRIMARY}}   colors.primary        (fallback #527CA5)
-       {{SECONDARY}} colors.secondary      (fallback #A2C1DE)
-       {{INK}}       text/ink              (fallback #142D43)
-       {{BG}}        light ground          (fallback #F6F3ED)
-       {{LOGO}}      assets.logo (URL)     (or drop the <image> and use the name)
-       {{ACADEMY}}   name / appName
-       {{TITLE}}     the headline for this asset
-       {{SUBTITLE}}  one supporting line
-     For Arabic copy add dir="rtl" and set text-anchor="end", x from the right. -->
+# Kutab academy card template
+
+A 1200×628 card in the house style: flat, light background, Cairo, 2D vector.
+Copy the SVG below into a new `.svg` file and replace each token with the
+academy's values from `academy_branding` (or `GET /api/info`):
+
+| Token | Value | Fallback |
+|---|---|---|
+| `{{PRIMARY}}` | `colors.primary` | `#527CA5` |
+| `{{SECONDARY}}` | `colors.secondary` | `#A2C1DE` |
+| `{{INK}}` | text / ink | `#142D43` |
+| `{{BG}}` | light ground | `#F6F3ED` |
+| `{{LOGO}}` | `assets.logo` (URL) | drop the `<image>` and use the name |
+| `{{ACADEMY}}` | `name` / `appName` | — |
+| `{{TITLE}}` | the headline for this asset | — |
+| `{{SUBTITLE}}` | one supporting line | — |
+
+For Arabic copy add `dir="rtl"`, set `text-anchor="end"` and measure `x` from
+the right edge.
+
+```svg
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="628" viewBox="0 0 1200 628" role="img" aria-label="{{TITLE}}">
   <defs>
     <style>
@@ -52,3 +62,4 @@
   <rect x="72" y="556" width="1056" height="2" fill="var(--ink)" opacity="0.1"/>
   <text class="s" x="74" y="590" font-size="18">{{ACADEMY}} · on Kutab</text>
 </svg>
+```

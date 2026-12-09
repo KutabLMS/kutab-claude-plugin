@@ -82,4 +82,5 @@ introduce a gold accent or a second, brighter royal blue into the fallback.
 ## Render
 
 Deliver the **SVG**. If the surface wants a bitmap, render the SVG/HTML to PNG at
-2× and hand over the PNG too. Start from `assets/brand-template.svg`.
+2× and hand over the PNG too. Start from the template in
+[`brand-template.md`](brand-template.md).
