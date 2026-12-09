@@ -30,7 +30,7 @@ academy; if the address is refused, ask your academy owner or Kutab support.
 Things to ask:
 
 - "What's my academy called, and how many active subscriptions does it have this month?"
-- "Which teachers missed the most lessons in the last 30 days?"
+- "How many lessons did our teachers miss in the last 30 days, week by week?"
 - "Make a welcome card for a new student."
 
 ## Data
