@@ -40,12 +40,19 @@ short version:
   bevels/drop-shadow stacks, no gradient-as-decoration (one soft tint at most).
 - **Light background.** Use ivory `#F6F3ED` or white `#FFFFFF`. Never a dark
   canvas. Colour comes from the marks and the palette, not the field.
-- **Cairo font** (Google Fonts — Arabic + Latin, right for a bilingual academy):
-  `@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap')`
-  and `font-family:'Cairo', system-ui, sans-serif;`. Set `dir="rtl"` for Arabic copy.
+- **Cairo font** (Google Fonts — Arabic + Latin, right for a bilingual academy).
+  Load it and set it on all text:
+
+  ```css
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+  * { font-family:'Cairo', system-ui, sans-serif; }
+  ```
+
+  Set `dir="rtl"` for Arabic copy.
 - **2D vector.** Author as **SVG** (or HTML+inline-SVG rendered to PNG). Icons and
   illustrations are simple flat vector motifs in the academy's palette — no
-  raster clip-art. Start from [`assets/brand-template.svg`](assets/brand-template.svg).
+  raster clip-art. Start from the card template in
+  [`reference/brand-template.md`](reference/brand-template.md).
 - **Palette.** `primary` for the lead mark/CTA and `secondary` as accent. Use
   academy dark colours when they pass contrast; otherwise use Kutab ink
   `#142D43` for text. Keep body text ≥ 4.5:1 on the light ground.
