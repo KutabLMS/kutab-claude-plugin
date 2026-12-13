@@ -4,11 +4,11 @@ The house style for anything generated for a Kutab academy. Applies to every
 asset kind: posters, welcome/summary cards, certificates, schedule graphics,
 badges, social images, headers, simple charts.
 
-## Brand inputs (from `academy_branding` / `GET /api/info`)
+## Brand inputs (from `academy_branding`)
 
 | Field | Use |
 |---|---|
-| `name` (`appName`) | The headline identity — name the academy in the copy. |
+| `name` | The headline identity — name the academy in the copy. |
 | `colors.primary` | Lead colour: primary mark, CTA, key shape. |
 | `colors.secondary` | Accent: secondary shapes, highlights. |
 | `colors.primary_dark` / `secondary_dark` | Deeper tints for text-on-tint or borders. |
@@ -39,12 +39,8 @@ introduce a gold accent or a second, brighter royal blue into the fallback.
    fully academy-branded asset, a very light tint of the academy primary is
    also acceptable. Never use a dark canvas. The colour lives in the marks, not
    the field. (A coloured *panel* inside a light layout is fine.)
-3. **Cairo, always.**
-   ```
-   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
-   * { font-family:'Cairo', system-ui, 'Segoe UI', sans-serif; }
-   ```
-   Cairo carries Arabic and Latin, so bilingual academies stay consistent. Set
+3. **Cairo, always.** Set `font-family: 'Cairo', system-ui, sans-serif` on
+   all text. Cairo carries Arabic and Latin, so bilingual academies stay consistent. Set
    `dir="rtl"` (and `text-anchor:end` in SVG) for Arabic copy; `ltr` for English.
    Headline 700–800, body 400–500.
 4. **2D vector.** Author as **SVG** (standalone, or inline SVG in HTML rendered
@@ -82,5 +78,5 @@ introduce a gold accent or a second, brighter royal blue into the fallback.
 ## Render
 
 Deliver the **SVG**. If the surface wants a bitmap, render the SVG/HTML to PNG at
-2× and hand over the PNG too. Start from the template in
-[`brand-template.md`](brand-template.md).
+2× and hand over the PNG too. Start from the
+[card template](brand-template.md).

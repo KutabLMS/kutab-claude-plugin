@@ -1,65 +1,54 @@
 # Kutab academy card template
 
 A 1200×628 card in the house style: flat, light background, Cairo, 2D vector.
-Copy the SVG below into a new `.svg` file and replace each token with the
-academy's values from `academy_branding` (or `GET /api/info`):
+Build it as an SVG with the layout below, filling each role with the academy's
+values from `academy_branding`.
 
-| Token | Value | Fallback |
+## Colour roles
+
+| Role | Academy value | Fallback |
 |---|---|---|
-| `{{PRIMARY}}` | `colors.primary` | `#527CA5` |
-| `{{SECONDARY}}` | `colors.secondary` | `#A2C1DE` |
-| `{{INK}}` | text / ink | `#142D43` |
-| `{{BG}}` | light ground | `#F6F3ED` |
-| `{{LOGO}}` | `assets.logo` (URL) | drop the `<image>` and use the name |
-| `{{ACADEMY}}` | `name` / `appName` | — |
-| `{{TITLE}}` | the headline for this asset | — |
-| `{{SUBTITLE}}` | one supporting line | — |
+| Primary | `colors.primary` | `#527CA5` |
+| Secondary | `colors.secondary` | `#A2C1DE` |
+| Ink (text) | a dark academy colour that passes contrast | `#142D43` |
+| Ground | light background | `#F6F3ED` |
+| White | | `#FFFFFF` |
 
-For Arabic copy add `dir="rtl"`, set `text-anchor="end"` and measure `x` from
-the right edge.
+## Layout (x and y in pixels from the top left)
 
-```svg
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="628" viewBox="0 0 1200 628" role="img" aria-label="{{TITLE}}">
-  <defs>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&amp;display=swap');
-      :root { --primary:{{PRIMARY}}; --secondary:{{SECONDARY}}; --ink:{{INK}}; --bg:{{BG}}; --white:#FFFFFF; }
-      text { font-family:'Cairo', system-ui, 'Segoe UI', sans-serif; }
-      .h  { font-weight:800; fill:var(--ink); }
-      .s  { font-weight:500; fill:var(--ink); opacity:.72; }
-      .k  { font-weight:700; fill:var(--primary); letter-spacing:.5px; }
-    </style>
-  </defs>
+| Element | Placement | Style |
+|---|---|---|
+| Ground | full card, 1200×628 | Ground colour |
+| Brand tint | circle centred at 1140, 70, radius 360 | Primary at 6% opacity, one only |
+| Logo | x 72, y 66, height 56, width to its own ratio | `assets.logo`; if there is no logo, set the academy name here instead |
+| Academy label | baseline at x 74, y 250 | Cairo 700, 22px, Primary |
+| Title | baseline at x 72, y 322 | Cairo 800, 66px, Ink |
+| Subtitle | baseline at x 74, y 382 | Cairo 500, 27px, Ink at 72% opacity |
+| Motif panel | rounded square 300×300, corner radius 36, top left at 790, 180 | Primary at 8% opacity |
+| Motif | inside the panel | see below |
+| Footer rule | x 72, y 556, 1056×2 | Ink at 10% opacity |
+| Footer text | baseline at x 74, y 590: "academy name · on Kutab" | Cairo 500, 18px, Ink at 72% opacity |
 
-  <!-- light ground -->
-  <rect width="1200" height="628" fill="var(--bg)"/>
-  <!-- soft brand tint, one only -->
-  <circle cx="1140" cy="70" r="360" fill="var(--primary)" opacity="0.06"/>
+Text uses `font-family: 'Cairo', system-ui, sans-serif`.
 
-  <!-- logo (or academy name if no logo) -->
-  <image href="{{LOGO}}" x="72" y="66" height="56" preserveAspectRatio="xMinYMid meet"/>
+## Motif: open book with a check
 
-  <!-- copy, left column -->
-  <text class="k" x="74" y="250" font-size="22">{{ACADEMY}}</text>
-  <text class="h" x="72" y="322" font-size="66">{{TITLE}}</text>
-  <text class="s" x="74" y="382" font-size="27">{{SUBTITLE}}</text>
+Draw it flat, inside the motif panel:
 
-  <!-- flat 2D vector motif: an open book + a check, in the palette -->
-  <g transform="translate(830 300)">
-    <rect x="-40" y="-120" width="300" height="300" rx="36" fill="var(--primary)" opacity="0.08"/>
-    <!-- book -->
-    <path d="M20 60 L110 40 L110 150 L20 168 Z" fill="var(--primary)"/>
-    <path d="M200 60 L110 40 L110 150 L200 168 Z" fill="var(--secondary)"/>
-    <line x1="110" y1="40" x2="110" y2="150" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-    <!-- check badge -->
-    <circle cx="180" cy="30" r="30" fill="var(--white)" stroke="var(--secondary)" stroke-width="3"/>
-    <path d="M166 30 l10 11 20 -22" fill="none" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- sparkle -->
-    <path d="M60 -70 l7 15 15 7 -15 7 -7 15 -7 -15 -15 -7 15 -7 z" fill="var(--secondary)"/>
-  </g>
+- Left page: a quadrilateral in Primary, leaning outward from the spine.
+- Right page: the mirror of the left page, in Secondary.
+- Spine: a short vertical line in Ink, 3px, round caps, where the pages meet.
+- Check badge: a White circle, radius 30, with a 3px Secondary outline, above
+  the right page, holding a Secondary check mark (5px, round caps and joins).
+- Sparkle: a small four-point star in Secondary, above the left page.
 
-  <!-- footer rule -->
-  <rect x="72" y="556" width="1056" height="2" fill="var(--ink)" opacity="0.1"/>
-  <text class="s" x="74" y="590" font-size="18">{{ACADEMY}} · on Kutab</text>
-</svg>
-```
+Swap the motif for a calendar, graduation cap or certificate ribbon when the
+asset is about those, in the same flat style.
+
+## Notes
+
+- Arabic copy: set `dir="rtl"`, use `text-anchor="end"` and measure each x from
+  the right edge (x becomes 1200 minus the value above). Move the logo to the
+  top right.
+- A standalone .svg file needs the standard SVG namespace on its root element.
+- Give the root element `role="img"` and an `aria-label` with the title.
