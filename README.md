@@ -46,7 +46,8 @@ from your academy's admin panel.
 The skills reach nothing else. The kutab-brand skill takes the academy's name,
 colours and logo from the connector's `academy_branding` tool, or asks the
 admin when the connector isn't connected. Branded images show the academy's
-own logo, loaded from the academy's website when the image is opened.
+own logo, loaded from the logo address the connector returns when the image is
+opened.
 
 ## Support
 
